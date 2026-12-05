@@ -43,8 +43,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const run = ++typingRun;
         const title = translations[language].hero_title;
         const text = translations[language].hero_text;
-        const typeDelay = 1000;
-        const deleteDelay = 1000;
+        const titleTypeDelay = 1000;
+        const textTypeDelay = 45;
+        const titleDeleteDelay = 1000;
+        const textDeleteDelay = 24;
         const holdDelay = 1800;
         titleEl.textContent = '';
         textEl.textContent = '';
@@ -54,27 +56,27 @@ document.addEventListener('DOMContentLoaded', () => {
         const typeTitle = () => {
             if (run !== typingRun) return;
             titleEl.textContent = title.slice(0, ++i);
-            if (i < title.length) setTimeout(typeTitle, typeDelay);
+            if (i < title.length) setTimeout(typeTitle, titleTypeDelay);
             else setTimeout(typeText, 420);
         };
         const typeText = () => {
             if (run !== typingRun) return;
             textEl.textContent = text.slice(0, ++j);
-            if (j < text.length) setTimeout(typeText, typeDelay);
+            if (j < text.length) setTimeout(typeText, textTypeDelay);
             else setTimeout(eraseText, holdDelay);
         };
         const eraseText = () => {
             if (run !== typingRun) return;
             if (j > 0) {
                 textEl.textContent = text.slice(0, --j);
-                setTimeout(eraseText, deleteDelay);
+                setTimeout(eraseText, textDeleteDelay);
             } else setTimeout(eraseTitle, 320);
         };
         const eraseTitle = () => {
             if (run !== typingRun) return;
             if (i > 0) {
                 titleEl.textContent = title.slice(0, --i);
-                setTimeout(eraseTitle, deleteDelay);
+                setTimeout(eraseTitle, titleDeleteDelay);
             } else setTimeout(typeTitle, 650);
         };
         setTimeout(typeTitle, 260);
