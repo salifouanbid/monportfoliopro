@@ -133,4 +133,35 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#assistant-toggle').addEventListener('click', () => assistant.classList.toggle('open')); $('#assistant-close').addEventListener('click', () => assistant.classList.remove('open')); $('#assistant-send').addEventListener('click', () => askQuestion(input.value)); input.addEventListener('keydown', (event) => { if (event.key === 'Enter') askQuestion(input.value); }); renderSuggestions();
 
     setTimeout(() => { const button = document.createElement('a'); button.href = 'https://wa.me/2290155873800?text=' + encodeURIComponent(language === 'fr' ? 'Bonjour Anbid, j’ai vu ton portfolio et j’aimerais échanger avec toi.' : 'Hello Anbid, I saw your portfolio and would like to get in touch.'); button.target = '_blank'; button.rel = 'noopener'; button.className = 'whatsapp-link'; button.textContent = 'WhatsApp'; button.style.cssText = 'position:fixed;left:22px;bottom:24px;z-index:12;padding:10px 13px;border:1px solid #2c9d61;background:#1f7e4d;color:#fff;text-decoration:none;font:500 .62rem var(--mono);letter-spacing:.04em;box-shadow:var(--shadow)'; document.body.appendChild(button); }, 700);
+
+    // Interactive CSS 3D scene: pointer parallax and project-card tilt.
+    const heroScene = document.querySelector('[data-tilt-scene]');
+    const heroStage = document.querySelector('#hero-3d');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (heroScene && heroStage && !reducedMotion) {
+        heroStage.addEventListener('pointermove', (event) => {
+            if (event.pointerType === 'touch') return;
+            const bounds = heroStage.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+            heroScene.style.setProperty('--scene-y', (x * 13).toFixed(2) + 'deg');
+            heroScene.style.setProperty('--scene-x', (-y * 11).toFixed(2) + 'deg');
+        });
+        heroStage.addEventListener('pointerleave', () => {
+            heroScene.style.setProperty('--scene-y', '0deg');
+            heroScene.style.setProperty('--scene-x', '0deg');
+        });
+    }
+    if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.project-card').forEach((card) => {
+            card.addEventListener('pointermove', (event) => {
+                const bounds = card.getBoundingClientRect();
+                const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+                const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+                card.style.transform = 'perspective(1000px) rotateX(' + (-y * 3.5).toFixed(2) + 'deg) rotateY(' + (x * 4.5).toFixed(2) + 'deg) translateY(-3px)';
+            });
+            card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+        });
+    }
+
 });
